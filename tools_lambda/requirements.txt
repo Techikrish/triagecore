@@ -1,0 +1,4 @@
+# boto3 is already present in the AWS Lambda Python runtime image - this file
+# exists for local testing (tests/test_lambda_handler.py) and isn't packaged
+# into the deployed zip. See infra/lambda.tf.
+boto3>=1.40.0

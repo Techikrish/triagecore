@@ -1,0 +1,55 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env/
+.env
+.venv/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Terraform state and generated files
+*.tfstate
+*.tfstate.backup
+.terraform/
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.lock.hcl
+
+# AWS credentials
+*.pem
+.aws/ 
+
+# Docker
+docker-compose.override.yml
+
+# Pytest
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Editor backup files
+*~
+*.swp
+*.swo
+
+# Local environment files
+.env.local
+.env.*.local

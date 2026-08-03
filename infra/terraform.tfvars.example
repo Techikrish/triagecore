@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is gitignored on
+# purpose - container_image_uri in particular is account-specific.
+
+project_name = "triagecore"
+aws_region   = "us-east-1"
+
+# Leave this pointing at a placeholder for your very first
+# `terraform apply -target=aws_ecr_repository.agent`, then update it to the
+# real pushed tag/digest before applying the rest. See infra/runtime.tf's
+# header comment for the full sequencing.
+container_image_uri = "<account-id>.dkr.ecr.us-east-1.amazonaws.com/triagecore-agent:latest"
+
+tags = {
+  Project = "triagecore"
+}

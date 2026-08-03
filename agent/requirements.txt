@@ -1,0 +1,11 @@
+# Versions pinned against what was actually verified while building this repo
+# (July 2026). Bump deliberately, not automatically - see mcp_tools.py for
+# why the mcp pin specifically matters.
+bedrock-agentcore==1.19.0
+langgraph==1.2.10
+langchain-core==1.5.3
+langchain-aws==1.6.4
+langchain-mcp-adapters==0.3.1
+mcp==1.29.0
+httpx==0.28.1
+boto3>=1.40.0

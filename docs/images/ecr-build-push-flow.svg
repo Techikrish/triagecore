@@ -1,0 +1,72 @@
+<svg viewBox="0 0 1040 460" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5A6B7A"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="460" fill="#FFFFFF"/>
+
+  <text x="30" y="36" font-size="20" font-weight="700" fill="#16191F">ECR: from console click to Runtime pulling the image</text>
+  <text x="30" y="58" font-size="13" fill="#6B7785">Four stages. Steps 1 and 4 happen in the AWS Console; steps 2 and 3 happen in your terminal.</text>
+
+  <!-- Stage 1: Console -->
+  <g>
+    <rect x="30" y="110" width="215" height="150" rx="10" fill="#232F3E"/>
+    <text x="137" y="140" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">STEP 1 · CONSOLE</text>
+    <text x="137" y="168" font-size="15" font-weight="700" fill="#FF9900" text-anchor="middle">Create ECR repo</text>
+    <text x="55" y="196" font-size="12" fill="#D5DBE1">ECR console →</text>
+    <text x="55" y="214" font-size="12" fill="#D5DBE1">"Create repository"</text>
+    <text x="55" y="232" font-size="12" fill="#D5DBE1">name: triagecore-agent</text>
+  </g>
+
+  <path d="M 245 185 L 290 185" stroke="#5A6B7A" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Docker build -->
+  <g>
+    <rect x="295" y="110" width="215" height="150" rx="10" fill="#F2F4F7" stroke="#C7CFD8"/>
+    <text x="402" y="140" font-size="13" font-weight="700" fill="#5A6B7A" text-anchor="middle">STEP 2 · TERMINAL</text>
+    <text x="402" y="168" font-size="15" font-weight="700" fill="#16191F" text-anchor="middle">Build for ARM64</text>
+    <rect x="315" y="188" width="175" height="50" rx="6" fill="#16191F"/>
+    <text x="325" y="207" font-size="10.5" fill="#7EE787" font-family="Menlo, monospace">docker buildx build \</text>
+    <text x="325" y="222" font-size="10.5" fill="#7EE787" font-family="Menlo, monospace">  --platform linux/arm64</text>
+  </g>
+
+  <path d="M 510 185 L 555 185" stroke="#5A6B7A" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Docker push -->
+  <g>
+    <rect x="560" y="110" width="215" height="150" rx="10" fill="#F2F4F7" stroke="#C7CFD8"/>
+    <text x="667" y="140" font-size="13" font-weight="700" fill="#5A6B7A" text-anchor="middle">STEP 3 · TERMINAL</text>
+    <text x="667" y="168" font-size="15" font-weight="700" fill="#16191F" text-anchor="middle">Push the image</text>
+    <rect x="580" y="188" width="175" height="50" rx="6" fill="#16191F"/>
+    <text x="590" y="207" font-size="10.5" fill="#7EE787" font-family="Menlo, monospace">docker push $REPO:latest</text>
+    <text x="590" y="222" font-size="10.5" fill="#8A97A5" font-family="Menlo, monospace"># scripts/build_and_push.sh</text>
+  </g>
+
+  <path d="M 775 185 L 820 185" stroke="#5A6B7A" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: Console again -->
+  <g>
+    <rect x="825" y="110" width="185" height="150" rx="10" fill="#232F3E"/>
+    <text x="917" y="140" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">STEP 4 · CONSOLE</text>
+    <text x="917" y="168" font-size="15" font-weight="700" fill="#FF9900" text-anchor="middle">Image is stored</text>
+    <text x="847" y="196" font-size="12" fill="#D5DBE1">Refresh the repo</text>
+    <text x="847" y="214" font-size="12" fill="#D5DBE1">page - the pushed</text>
+    <text x="847" y="232" font-size="12" fill="#D5DBE1">tag now shows up.</text>
+  </g>
+
+  <!-- connector down to runtime -->
+  <path d="M 917 260 L 917 335" stroke="#5A6B7A" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="900" y="300" font-size="12" fill="#6B7785" text-anchor="end">copy the repository URI -</text>
+  <text x="900" y="317" font-size="12" fill="#6B7785" text-anchor="end">that's what container_uri needs next</text>
+
+  <!-- Stage 5: Runtime -->
+  <g>
+    <rect x="30" y="340" width="980" height="90" rx="10" fill="#FFF5E6" stroke="#FF9900" stroke-width="1.5"/>
+    <text x="55" y="370" font-size="13" font-weight="700" fill="#8A5700">STEP 5 · AgentCore Runtime</text>
+    <text x="55" y="394" font-size="12.5" fill="#3A3F45">Point the Runtime's container config at that URI (console: the "Container image" field when creating a Runtime; Terraform:</text>
+    <text x="55" y="412" font-size="12.5" fill="#3A3F45" font-family="Menlo, monospace">agent_runtime_artifact.container_configuration.container_uri</text>
+    <text x="527" y="412" font-size="12.5" fill="#3A3F45">). Runtime pulls it on cold start - same image, either path.</text>
+  </g>
+</svg>
